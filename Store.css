@@ -1,0 +1,3590 @@
+* {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+    box-sizing: border-box;
+}
+
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =================================
+   CUSTOM CURSOR INTEGRATION (OPTION 2)
+================================= */
+
+body {
+    cursor: none;
+    background-color: #f5f5f7;
+    overflow-x: hidden;
+}
+
+a,
+button {
+    cursor: none;
+}
+
+.cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Small center dot - Default (Light Background) */
+.cursor-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #000000;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Main circle - Default (Light Background) */
+.cursor-circle {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%) scale(0);
+    transition:
+        background 0.3s ease,
+        border 0.3s ease;
+}
+
+.cursor-text {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #000000;
+    opacity: 0;
+    transition: color 0.3s ease;
+}
+
+/* =================================
+   DARK BACKGROUND / WHITE CURSOR STYLES
+================================= */
+
+/* Black Background / Dark Section Hover State */
+.cursor.is-dark .cursor-dot {
+    background: #ffffff;
+}
+
+.cursor.is-dark .cursor-circle {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.cursor.is-dark .cursor-text {
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    body {
+        cursor: auto;
+    }
+
+    a,
+    button {
+        cursor: pointer;
+    }
+
+    .cursor {
+        display: none;
+    }
+}
+
+.slider {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+
+    cursor: grab;
+
+    user-select: none;
+    touch-action: pan-y;
+    /* display: flex;
+    flex-direction: column; */
+    gap: 50%;
+}
+
+
+.slider:active {
+    cursor: grabbing;
+}
+
+
+.slider-track {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+
+/* =========================
+   SLIDE
+========================= */
+
+.slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    visibility: hidden;
+
+    overflow: hidden;
+}
+
+
+.slide.active {
+    visibility: visible;
+    z-index: 2;
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.image-wrap {
+    position: absolute;
+
+    inset: -5%;
+
+    width: 110%;
+    height: 110%;
+
+    overflow: hidden;
+}
+
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    /* transform: scale(1.15); */
+
+    will-change: transform;
+}
+
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(90deg,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(0, 0, 0, 0.45) 45%,
+            rgba(0, 0, 0, 0.15) 100%);
+
+    z-index: 1;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    position: absolute;
+
+    left: 8%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 5;
+
+    color: white;
+
+    max-width: 800px;
+}
+
+
+.slide-number {
+    margin-bottom: 25px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 5px;
+
+    opacity: 0.65;
+}
+
+
+.content h1 {
+    font-size: clamp(54px, 8vw, 130px);
+
+    line-height: 0.82;
+
+    font-weight: 900;
+
+    letter-spacing: -0.06em;
+
+    text-transform: uppercase;
+
+    max-width: 900px;
+}
+
+
+.content h1 span {
+    display: block;
+
+    font-weight: 400;
+
+    -webkit-text-stroke: 1px white;
+
+    color: transparent;
+}
+
+
+.description {
+    margin-top: 32px;
+
+    max-width: 480px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.cta {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    margin-top: 35px;
+
+    padding: 15px 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 20px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+.cta span {
+    font-size: 20px;
+
+    transition: transform 0.3s ease;
+}
+
+
+.cta:hover {
+    background: white;
+    color: black;
+}
+
+
+.cta:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+    position: absolute;
+
+    right: 5%;
+    bottom: 7%;
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.nav-btn {
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    background: rgba(0, 0, 0, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.nav-btn:hover {
+    background: white;
+
+    color: black;
+}
+
+
+/* =========================
+   DOTS
+========================= */
+
+.dots {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.dot {
+    width: 8px;
+    height: 8px;
+
+    border: 0;
+
+    border-radius: 100px;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+
+.dot.active {
+    width: 35px;
+
+    background: white;
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    z-index: 50;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: white;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .content {
+        left: 7%;
+        right: 7%;
+
+        top: 48%;
+    }
+
+
+    .content h1 {
+        font-size: clamp(48px, 16vw, 80px);
+    }
+
+
+    .description {
+        max-width: 90%;
+
+        font-size: 13px;
+    }
+
+
+    .navigation {
+        left: 7%;
+        right: 7%;
+
+        bottom: 6%;
+
+        justify-content: space-between;
+    }
+
+
+    .nav-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+
+    .cta {
+        padding: 13px 18px;
+
+        font-size: 11px;
+    }
+
+
+    .overlay {
+        background:
+            linear-gradient(90deg,
+                rgba(0, 0, 0, 0.8),
+                rgba(0, 0, 0, 0.35));
+    }
+
+}
+
+.navbar {
+    width: 100%;
+    height: 43.99px;
+    background-color: rgb(245, 245, 248);
+    /* backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* cursor: pointer; */
+    font-size: 0.8rem;
+    z-index: 20;
+}
+
+/* .navbar i,
+h6 {
+    cursor: pointer;
+} */
+
+.emi a {
+    text-decoration: none;
+    color: rgb(81, 158, 236);
+}
+
+.emi {
+    width: 100vw;
+    height: 58px;
+    background-color: rgb(255, 255, 255);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -14px;
+    animation-name: emiii;
+    animation-duration: 2s;
+    animation-delay: 1s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes emiii {
+    0% {
+        transform: translateY(0px);
+    }
+
+    100% {
+        transform: translateY(58px);
+    }
+}
+
+
+
+.dropdown {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.dropdown h1 {
+    cursor: pointer;
+}
+
+.text {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 260px;
+    height: 290px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 45%;
+    position: absolute;
+
+}
+
+.store:hover .text h1,
+.text1 h1 {
+    opacity: 1;
+}
+
+.text1 {
+    /* margin-left: -45rem; */
+    width: 132px;
+    height: 290px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 21%;
+    position: absolute;
+
+}
+
+.text2 {
+    /* margin-left: -45rem; */
+    width: 155px;
+    height: 290px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 3%;
+    position: absolute;
+
+}
+
+.store,
+.mac,
+.iPad,
+.iPhone {
+    position: relative;
+}
+
+.store h6,
+.mac h6,
+.iPad h6,
+.iPhone h6,
+.watchdropdown h6,
+.dropdownairpods h6,
+.dropdowntv h6,
+.dropdownEntertainment h6,
+.dropdownAccessories h6,
+.dropdownSupport h6,
+.searchdropdown a,
+.searchshopping a {
+    /* width: 45.96px; */
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.store:hover .dropdown {
+    height: 400px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+.store:hover main {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    /* Safari support ke liye */
+}
+
+/* mac */
+.dropdown1 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.dropdown1 h1 {
+    cursor: pointer;
+}
+
+.mac:hover .dropdown1 {
+    height: 507px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+.textmac {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 252px;
+    height: 395px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 45%;
+    position: absolute;
+
+}
+
+.textmac1 {
+    /* margin-left: -45rem; */
+    width: 132px;
+    height: 395px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 21%;
+    position: absolute;
+
+}
+
+.textmac2 {
+    /* margin-left: -45rem; */
+    width: 155px;
+    height: 395px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 3%;
+    position: absolute;
+
+}
+
+.dropdown2 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textipad {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 252px;
+    height: 326px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 45%;
+    position: absolute;
+
+}
+
+.textipad1 {
+    /* margin-left: -45rem; */
+    width: 142.23px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 21%;
+    position: absolute;
+
+}
+
+.textipad2 {
+    /* margin-left: -45rem; */
+    width: 155px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 3%;
+    position: absolute;
+
+}
+
+.iPad:hover .dropdown2 {
+    height: 445px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* iPhone */
+.dropdown3 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textiPhone {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 252px;
+    height: 350px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 45%;
+    position: absolute;
+
+}
+
+.textiPhone1 {
+    /* margin-left: -45rem; */
+    width: 156px;
+    height: 350px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 20%;
+    position: absolute;
+
+}
+
+.textiPhone2 {
+    /* margin-left: -45rem; */
+    width: 155px;
+    height: 350px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 1.1%;
+    position: absolute;
+
+}
+
+.iPhone:hover .dropdown3 {
+    height: 470px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* watch dropdown */
+
+.dropdown4 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textWatch {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 344px;
+    height: 274px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 40%;
+    position: absolute;
+
+}
+
+.textWatch1 {
+    /* margin-left: -45rem; */
+    width: 190px;
+    height: 274px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 7.5%;
+    position: absolute;
+
+}
+
+.textWatch2 {
+    /* margin-left: -45rem; */
+    width: 197px;
+    height: 274px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: -16%;
+    position: absolute;
+
+}
+
+.watchdropdown:hover .dropdown4 {
+    height: 393px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* AIR PODS */
+
+.dropdown5 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textAirPods {
+    /* margin-left: -45rem; */
+    /* z-index: -5; */
+    width: 291px;
+    height: 212px;
+    margin-top: -2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    /* align-items: center; */
+    justify-content: center;
+    transition: all 1s ease-in;
+    margin-right: 43%;
+    position: absolute;
+
+}
+
+.textAirPods1 {
+    /* margin-left: -45rem; */
+    width: 162px;
+    height: 212px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 15%;
+    position: absolute;
+
+}
+
+.textAirPods2 {
+    /* margin-left: -45rem; */
+    width: 148px;
+    height: 212px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: -4%;
+    position: absolute;
+
+}
+
+.dropdownairpods:hover .dropdown5 {
+    height: 330px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* Tv & Home */
+
+.dropdown6 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textTvHome {
+    /* margin-left: -45rem; */
+    width: 291px;
+    height: 242px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 43%;
+    position: absolute;
+
+}
+
+.textTvHome1 {
+    /* margin-left: -45rem; */
+    width: 183px;
+    height: 242px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 14%;
+    position: absolute;
+
+}
+
+.textTvHome2 {
+    /* margin-left: -45rem; */
+    width: 183px;
+    height: 242px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: -8%;
+    position: absolute;
+
+}
+
+.dropdowntv:hover .dropdown6 {
+    height: 362px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* Entertainment */
+
+.dropdown7 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textEntertainment {
+    /* margin-left: -45rem; */
+    width: 327px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 40%;
+    position: absolute;
+
+}
+
+.textEntertainment1 {
+    /* margin-left: -45rem; */
+    width: 165px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 10%;
+    position: absolute;
+
+}
+
+.dropdownEntertainment:hover .dropdown7 {
+    height: 445px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* Accessories */
+
+.dropdown8 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textAccessories {
+    /* margin-left: -45rem; */
+    width: 314px;
+    height: 288px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 41%;
+    position: absolute;
+
+}
+
+.textAccessories1 {
+    /* margin-left: -45rem; */
+    width: 156px;
+    height: 288px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 12%;
+    position: absolute;
+
+}
+
+.dropdownAccessories:hover .dropdown8 {
+    height: 407px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+/* SUPPORT */
+.dropdown9 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textSupport {
+    /* margin-left: -45rem; */
+    width: 182px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 48.5%;
+    position: absolute;
+
+}
+
+.textSupport1 {
+    /* margin-left: -45rem; */
+    width: 138px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: rgb(255, 0, 0); */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 29%;
+    position: absolute;
+
+}
+
+.textSupport2 {
+    /* margin-left: -45rem; */
+    width: 212px;
+    height: 326px;
+    margin-top: -2%;
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    transition: all 1s ease-in;
+    margin-right: 8%;
+    position: absolute;
+
+}
+
+.dropdownSupport:hover .dropdown9 {
+    height: 407px;
+    opacity: 1;
+    visibility: visible;
+    /* display: flex; */
+}
+
+.dropdown10 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.textSearch {
+    width: 1024px;
+    height: 343px;
+    /* margin-top: 2%; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5%;
+    gap: 5%;
+    transition: all 1s ease-in;
+    position: absolute;
+
+}
+
+.searchdropdown:hover .dropdown10 {
+    height: 343px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.searchinput {
+    width: 995px;
+    height: 40px;
+    /* background-color: rgb(255, 255, 255); */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchinput1 {
+    width: 980px;
+    height: 160px;
+    /* background-color: rgb(253, 3, 3); */
+}
+
+.findastore {
+    width: 980px;
+    height: 142px;
+    /* background-color: antiquewhite; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.findstore1 {
+    width: 996px;
+    height: 24px;
+    /* background-color: rgb(245, 245, 247); */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333336;
+    border-radius: 5px;
+
+}
+
+.findstore1:hover {
+    background-color: rgb(245, 245, 247);
+    color: #000000;
+}
+
+.arrow-icon {
+    font-size: 0.8rem;
+    margin-left: 9px;
+    color: #6E6E73;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+}
+
+.findstore1:hover .arrow-icon {
+    color: #000000;
+    margin-left: 15px;
+}
+
+/* SHOPPING */
+
+.dropdown11 {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 43.99px;
+    left: 0;
+    width: 100vw;
+    height: 0px;
+    overflow: hidden;
+
+    background: rgba(251, 251, 253, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+    box-shadow: 0px 20px 20px 0px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+}
+
+.shoppingsearch {
+    width: 1024px;
+    height: 362px;
+    /* margin-top: 2%; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5%;
+    gap: 10%;
+    transition: all 1s ease-in;
+    position: absolute;
+
+}
+
+.searchshopping:hover .dropdown11 {
+    height: 360px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.yourbag {
+    width: 980px;
+    height: 68px;
+    /* background-color: aqua; */
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.yourfrofile {
+    width: 980px;
+    height: 134px;
+    /* background-color: brown; */
+    overflow: hidden;
+}
+
+.order,
+.yoursaves,
+.youraccount,
+.youraccount1 {
+    height: 30px;
+    width: 88px;
+    /* background-color: burlywood; */
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 10px;
+    font-size: 0.7rem;
+    color: #333336;
+    /* flex-direction: column; */
+    transition: all 0.5s cubic-bezier(0, .56, .72, .45);
+
+}
+
+.order:hover,
+.yoursaves:hover,
+.youraccount:hover,
+.youraccount1:hover {
+    color: #000000;
+    margin-left: 10px;
+}
+
+
+
+.list {
+    padding: 5px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    /* margin-top: -8px; */
+}
+
+.studio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.line hr {
+    width: 8px;
+    height: 8px;
+    background: rgb(148, 148, 148);
+    border-radius: 50%;
+}
+
+.line {
+    width: 120px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-between;
+    margin-left: 50%;
+    margin-top: 10px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    transition: filter 0.3s ease-in-out;
+    will-change: filter;
+    animation-name: mainnn;
+    animation-duration: 0.5s;
+    animation-delay: 1s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes mainnn {
+    0% {
+        transform: translateY(0px);
+    }
+
+    100% {
+        transform: translateY(59px);
+    }
+}
+
+.storediv {
+    width: 100vw;
+    height: 228px;
+    background-image: url("diwali-store-header-202610.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+
+}
+
+.storediv1 {
+    width: 1350px;
+    height: 228px;
+    /* background-color: #8f8fa526; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65%;
+}
+
+.storediv2 {
+    background: linear-gradient(to right, #d80084, #ff8f66);
+
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    width: -moz-fit-content;
+    width: fit-content;
+    font-size: 4.5rem;
+    font-weight: bold;
+}
+
+.storediv3 {
+    width: 317px;
+    height: 272px;
+    /* background-color: aliceblue; */
+    display: flex;
+    align-items: end;
+    text-align: end;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+
+}
+
+.storediv3 h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: .007em;
+    /* initial-letter: 0.5px; */
+}
+
+.linkarrow {
+    color: #0066cc;
+    font-size: 0.85rem;
+
+    /* font-weight: 400; */
+}
+
+.linkarrow:hover {
+    text-decoration: underline;
+}
+
+/* storeproducts */
+.storeproducts {
+    width: 100vw;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    /* background-color: rgb(245, 245, 247); */
+    /* background-color: #d80084; */
+}
+
+.storemac,
+.storeiphone,
+.storeipad,
+.storeapplewatch,
+.storeairpods,
+.storeairtags,
+.storeappletv,
+.storeHomepod,
+.storeAccessories {
+    width: 146px;
+    height: 148px;
+    /* background-color: #ffffff; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: centers;
+    margin-top: 10px;
+}
+
+.storemac1,
+.storeiphone1,
+.storeipad1,
+.storeapplewatch1,
+.storeairpods1,
+.storeairtags1,
+.storeappletv1,
+.storeHomepod1,
+.storeAccessories1 {
+    width: 136px;
+    height: 148px;
+    /* background-color: bisque; */
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.storemac2,
+.storeiphone2,
+.storeipad2,
+.storeapplewatch2,
+.storeairpods2,
+.storeairtags2,
+.storeappletvs2,
+.storeHomepod2,
+.storeAccessories2 {
+    width: 120px;
+    height: 20px;
+    font-size: 0.8rem;
+    /* background-color: rgb(207, 243, 5); */
+}
+
+.storemac2:hover a,
+.storeiphone2:hover a,
+.storeipad2:hover a,
+.storeapplewatch2:hover a,
+.storeairpods2:hover a,
+.storeairtags2:hover a,
+.storeappletvs2:hover a,
+.storeHomepod2:hover a,
+.storeAccessories2:hover a {
+    text-decoration: underline;
+}
+
+.airtagsimage,
+.airpodsimage,
+.applewatchimage,
+.iphone1image,
+.ipadimage,
+.macimage,
+.appletvimage,
+.Homepodimage,
+.storeAccessoriesimage {
+    width: 120px;
+    height: 94px;
+    /* background-color: #2323d3; */
+}
+
+/* storeproducts */
+
+
+/* thelastest */
+/* Poori website ke liye box-sizing fix */
+
+.thelastest,
+.theDifference,
+.JoysStartHere,
+.TuneInToJoy,
+.AppleAccessoriesGetMore,
+.TheAppleexperience,
+.SavingAndOffers {
+    width: 100vw;
+    height: 630px;
+    /* background-color: #d82f00; */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    /* Page ka extra scroll hatane ke liye */
+}
+
+.thelastest span,
+.theDifference span,
+.JoysStartHere span,
+.TuneInToJoy span,
+.AppleAccessoriesGetMore span,
+.TheAppleexperience span,
+.SavingAndOffers span {
+    background: linear-gradient(to right, #d80084, #ff8f66);
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    width: -moz-fit-content;
+    width: fit-content;
+}
+
+.thelastest h1,
+.theDifference h1,
+.JoysStartHere h1,
+.TuneInToJoy h1,
+.AppleAccessoriesGetMore h1,
+.TheAppleexperience h1,
+.SavingAndOffers h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #6e6e73;
+}
+
+/* Slider Wrapper taaki arrow ko position kar sakein */
+.slider-wrapper {
+    position: relative;
+    width: 100vw;
+}
+
+.iphonelatest {
+    width: 100vw;
+    height: 530px;
+    /* background-color: #04ffb0; */
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 20px;
+    scroll-behavior: smooth;
+    /* Smooth scroll effect */
+
+    /* Scrollbar chupane ke liye (Clean look) */
+    scrollbar-width: none;
+}
+
+.iphonelatest::-webkit-scrollbar {
+    display: none;
+}
+
+/* Apple Style Circular Arrow Button */
+.next-btn {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #1d1d1f;
+    z-index: 10;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.next-btn:hover {
+    background-color: #ffffff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.back-btn {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #1d1d1f;
+    z-index: 10;
+    /* opacity: 0; */
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #ffffff;
+    /* opacity: 1; */
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* --- Cards Styling --- */
+.newiphone18pro {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-left: 11%;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-iphone18-pro-202610?wid=960&hei=1000&fmt=webp&qlt=80&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvVnEzQ2FidE9ES3UzcUFpRmxSc0ZyaEtqUW9RRDFCeS9WTVY4VGJCRXIyUkRDMEdwbm95NWRHNkRZZHpMc2JMc1krUkx6K2JEQ0dYdEg5MXNVdllkOThDbWxKNzFtbXhDb21VTU40REtLZnc&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newiphoneDuo {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-iphone-duo-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvYlpEcCtueTFjajlMaWVtZHUzcStPS3V5OFhuT3FzSmVjL3ZuakZ1aXEzT3BxK0ZBNmxGbmUyUFZlUkRMaDBrbFFDL1pROWJPSVNvelE5V1V4S2tQQzhHRTdtdDkzQWN4ZFgzNE9PNUt6cnY&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newAppleWatch {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-watch-series12-202610?wid=959&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvVW53MHFoMnBoT29TemFXL3Z4V3hEbU1XS1M2SlM2V3ZuaHdqUDRtYUVzUmt6RnZBTjJMOU5IQzNPNDB1STAwMkl2UjRaSC9URTlmd0FSb1ZTWjRnb3NpZXdjUWQ3WmVkT1VURG8rNzZHOHQ&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newAppleWatchultra {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-watch-ultra4-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvWmVGVmN5NkZpNWpnc0owRy83UCtTSjVJSnpSaSsrVk5BNzBoeTQ4aWhoaURDMEdwbm95NWRHNkRZZHpMc2JMc1hvZnRHRWtVMklsSVA1ZForLzQxMEw3T2lWM2l6cW84eWNxN09DcU1acVg&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newiphoneAccessories {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-accessories-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvYU1zWFV3NENFWlBhRk13WWZ3cGpPY3RlbWhLdDRhTWR6QWdNUnBDQmF6MWg1MCt4d0ZhbjJwNTZXbDFSKzZRbXJkNjVaWmJodU5OTFBjM0tsaktSSHcvS25BZGdxYTlqU2lOcTBOS2pydk0&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+
+.newApplehoveview {
+    width: 404px;
+    height: 500px;
+    flex: 0 0 404px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-home-view-202610_GEO_IN?wid=800&hei=1000&fmt=webp&qlt=80&.v=VXNuZmVZU0R3VzJZalF2dFJTeUN3NFRVN2pCMGNVOGRzdnRHdzJuVlhKYXFFMHhFSDhqV0JNYUQxSWJ4aDVUMjhKazZ3eldNWjF4eFJ4OTNUaDNrTEhpMFdySlJJb293K1JMbHlnYzZ2ai9WUjM5eW54ZlBLcC9hdkJEY2VheTI&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newAppletv4k {
+    width: 404px;
+    height: 500px;
+    flex: 0 0 404px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-apple-tv-202610?wid=800&hei=1000&fmt=webp&qlt=90&.v=REFqMnc0RUtNcWNBem5LRlFGZ25lYWpqKzBxczlYTkNobGk3WFFQcDRDWDZXYXJlRUd1cTBYTnRnbTNlazIvMzl4VGJTa0Z6K25XajlIZ3dxUWxxaFpZeXFURGNjSXN4TDI4UUkzUFcwQzQ&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newhomepadmini {
+    width: 404px;
+    height: 500px;
+    flex: 0 0 404px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-homepod-mini-202610?wid=800&hei=1000&fmt=webp&qlt=90&.v=VXNuZmVZU0R3VzJZalF2dFJTeUN3L2FiS1d4NSthZUxsL1NUYjBSd0ZNblFmbHdFakdmUzh5TjVTNEQwcmpiNnZjRDZ3U3RCY3ZWM1JDUm5wVzZQNXF6NFNNYWltbmt6NWhSckRoZjNqWCtidk5OYU51TjRpdURWZjZTOHNRMWQ&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newbeats360 {
+    width: 404px;
+    height: 500px;
+    flex: 0 0 404px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-beats-360-202610?wid=800&hei=1000&fmt=webp&qlt=80&.v=ajBiNG1Rb2dTaHlKLzhlckEwd0JZcldqK1BzWUd0SU9mNk96QVZQMU9TYjkvamYzRzRvcFlnajNacmhEOC9BeHowU3Qvd0lwaHpuRmtZMm1RSGI3anNERWI3eVRXeXNyY1RHUlBnK0kvaFYrYWpGdS9XeFgvbS9ITnNYOEhYaG4&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newmacmini {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-mac-mini-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvVzcrSWQzM1k4Y3ZTeE9hUGNIRVBidUhBaVVwSTd1aUdWMG5YY09LSURSWGdpcjhyQnJrZTk3NDVpVGh0RDBPL2ZhWWxqdnFlMnYvUDQzV3h0aU85dTNNVCtqTVE1QndtUG1jNkN2QlJldVE&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newmacstudio {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-mac-studio-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvZjQ5VCtEM3U3aVlENzI2MDBHMWZNU3V5OFhuT3FzSmVjL3ZuakZ1aXEzT3BxK0ZBNmxGbmUyUFZlUkRMaDBrbGY0R3dEOGVCRWxWZjZGTGNzTDRqUG1Fb1RBM3FTdmtVKzQxSVBKM0grVzc&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newiphone17 {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-iphone17-202610?wid=960&hei=1000&fmt=webp&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvWi94YTBvM09PYlowM0RnWkgxemd5bUhBaVVwSTd1aUdWMG5YY09LSURSWGdpcjhyQnJrZTk3NDVpVGh0RDBPL2NsalEwZ1NENmFML2U0bVAxbXFvR2c1RTB3V3pGOXlQQVhxZHJ0Zkt3NHk&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newiphone18pro:hover,
+.newiphoneDuo:hover,
+.newAppleWatch:hover,
+.newAppleWatchultra:hover,
+.newiphoneAccessories:hover,
+.newApplehoveview:hover,
+.newAppletv4k:hover,
+.newhomepadmini:hover,
+.newbeats360:hover,
+.newmacmini:hover,
+.newmacstudio:hover,
+.newiphone17:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.blankapple {
+    width: 150px;
+    height: 500px;
+    flex: 0 0 150px;
+}
+
+.newiphone18pro1,
+.newiphoneDuo1,
+.newAppleWatch1,
+.newApplehoveview1,
+.newAppletv4k1,
+.newhomepadmini1,
+.newAppleWatchultra1,
+.newbeats3601,
+.newiphoneAccessories1,
+.newmacmini1,
+.newmacstudio1,
+.newiphone171 {
+    width: 400px;
+    height: 184px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+}
+
+.newiphone18pro1 p,
+.newiphoneDuo1 p,
+.newAppleWatch1 p,
+.newApplehoveview1 p,
+.newAppletv4k1 p,
+.newhomepadmini1 p,
+.newAppleWatchultra1 p,
+.newbeats3601 p,
+.newiphoneAccessories1 p,
+.newmacmini1 p,
+.newmacstudio1 p,
+.newiphone171 p {
+    color: #b64400;
+    width: 343px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.newiphone18pro1 h1,
+.newiphoneDuo1 h1,
+.newAppleWatch1 h1,
+.newApplehoveview1 h1,
+.newAppletv4k1 h1,
+.newhomepadmini1 h1,
+.newAppleWatchultra1 h1,
+.newbeats3601 h1,
+.newiphoneAccessories1 h1,
+.newmacmini1 h1,
+.newmacstudio1 h1,
+.newiphone171 h1 {
+    width: 343px;
+    font-size: 28px;
+}
+
+.newiphone18pro2 p,
+.newiphoneDuo2 p,
+.newAppleWatch2 p,
+.newApplehoveview2 p,
+.newAppletv4k2 p,
+.newhomepadmini2 p,
+.newAppleWatchultra2 p,
+.newbeats3602 p,
+.newiphoneAccessories2 p,
+.newmacmini2 p,
+.newmacstudio2 p,
+.newiphone172 p {
+    color: #000000;
+    font-size: 14px;
+}
+
+.newiphone18pro2,
+.newiphoneDuo2,
+.newAppleWatch2,
+.newApplehoveview2,
+.newAppletv4k2,
+.newhomepadmini2,
+.newAppleWatchultra2,
+.newbeats3602,
+.newiphoneAccessories2,
+.newmacmini2,
+.newmacstudio2,
+.newiphone172 {
+    width: 343px;
+    height: 71px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-evenly;
+    padding-top: 2px;
+}
+
+/* thelastest */
+
+
+/* theDifference */
+.newfestiveoffer {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: 115%;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    margin-left: 11%;
+    background-image: url("https://static1.squarespace.com/static/5e949a92e17d55230cd1d44f/649a467765854c170cc4a81b/6acce58dee9d8d10686e3639/1791817402647/AppleApple_3x2.png?format=1500w");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newfestiveoffer1,
+.newOnlyAtApple1 {
+    width: 400px;
+    height: 192px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+}
+
+.newfreeEngraving1,
+.newappleSpecialist1 {
+    width: 400px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.newfestiveoffer1 p,
+.newOnlyAtApple1 p,
+.newfreeEngraving1 p,
+.newappleSpecialist1 p {
+    color: #d80083;
+    width: 350px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.newfestiveoffer1 h1,
+.newOnlyAtApple1 h1,
+.newfreeEngraving1 h1,
+.newappleSpecialist1 h1 {
+    width: 350px;
+    font-size: 26px;
+    height: 65px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.newfestiveoffer2,
+.newOnlyAtApple2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.newfestiveoffer2 {
+    width: 350px;
+    height: 28px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+.newOnlyAtApple {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    /* margin-left: 11%; */
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-se-airpods-202610?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvUkpyU1Bld1gybm1FekJTbFVKbWRJcXV5OFhuT3FzSmVjL3ZuakZ1aXEzT1JSeXJaL3JqNm9jc2psYU5Qelh0TnY0R3dEOGVCRWxWZjZGTGNzTDRqUGtzUmN0bVc0Ump2NnE1SWRWaGdwOGY");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newOnlyAtApple2 {
+    width: 350px;
+    height: 45px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* justify-content: flex-end; */
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+.newfreeEngraving {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    /* margin-left: 11%; */
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-engraving-202610?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvZGl1dWNSdk5RaURmVjlRUFo3ODlrTmZ1MmNzRk1seHJLVXl4dDlSYkxhNjczTGJ1bkVZOVdxMC9CSUwydmQ4a09CdEhCcUlybWhVS2dIZC94VE8wUXdDRGhCcjhCbUxRSDhmMk02QUtSNDY");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newappleSpecialist {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    /* margin-left: 11%; */
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-specialist-202610?wid=960&hei=1000&fmt=p-jpg&qlt=95&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvUlhCNURWVnpLWFA5Tm9JMlorR0RYdXV5OFhuT3FzSmVjL3ZuakZ1aXEzT3N2Mmx4a3VvSnUzaFUvSVlVRUJkbFBIcFd0Z2R0MzkwdmpGTWZ1L3pSVnBDMjdwQlNlbFJ5d3lza1ZzVFR5YWs");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+/* theDifference */
+
+/* Customise your mac */
+.customise {
+    width: 313px;
+    height: 500px;
+    flex: 0 0 313px;
+    /* background-color: #b64400; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.newfestiveoffer:hover,
+.newOnlyAtApple:hover,
+.newfreeEngraving:hover,
+.newappleSpecialist:hover,
+.customiseMac:hover,
+.customiseMac1:hover,
+.getapersonalised:hover,
+.getapersonalised1:hover,
+.getexchangePhone:hover,
+.getexchangePhone1:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.customiseMac,
+.customiseMac1,
+.getapersonalised,
+.getapersonalised1,
+.getexchangePhone,
+.getexchangePhone1 {
+    width: 313px;
+    height: 242px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    font-size: 24px;
+    font-weight: 600;
+    /* letter-spacing: .009em; */
+    color: black;
+    padding: 28px 28px 0px;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.customiseMac h6 span,
+.customiseMac1 h6 span,
+.getapersonalised h6 span,
+.getapersonalised1 h6 span,
+.getexchangePhone h6 span,
+.getexchangePhone1 h6 span {
+    color: #d80083 !important;
+    font-size: 24px;
+    font-weight: 600;
+    /* letter-spacing: .009em; */
+
+    background: none;
+    -webkit-text-fill-color: initial;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+}
+
+/* Customise your mac */
+
+/* Joys Start Here */
+.newfestivewallpaperr {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    margin-left: 11%;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-rangoli-wallpaper-202610?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvWFNXY1lIWktoU1NlOVZlNnV4cnB6U01LTk5FUHNvTFg0VkpaZEczL2tQMm8rb0daZ3hnTTcwRGVweC9nTTJvRUw2TGhYaGhMVkJpQ2RGWWVURTZNbXl1S1haeWpPdU1LSGVUbTN4a2J5Mnk");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+
+.newfestivewallpaperr1,
+.newtodayatApple1 {
+    width: 400px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+}
+
+
+.newfestivewallpaperr1 p,
+.newtodayatApple1 p,
+.newAppleStoreAp1 p {
+    color: #d80083;
+    width: 345px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.newfestivewallpaperr1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 32px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.newfestivewallpaperr2,
+.newtodayatApple2,
+.newAppleStoreAp2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.newfestivewallpaperr2,
+.newtodayatApple2,
+.newAppleStoreAp2 {
+    width: 345px;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+.newtodayatApple {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-taa-202610?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvVHd4K2ZtYWZkamE2R2ZLZ1J5OGhla2srNUZoNXdjRTN6Qk9kZzJzT0IxWmJGcXNRQnFCV0w3WVRjTExvdm1ic1kvNmdrRTByUnVSWVU0UFFZR1FwWUs1dDgvV3BhU1hoSzFPUEZjam5HQ2g");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newfestivewallpaperr:hover,
+.newtodayatApple:hover,
+.newAppleStoreApp:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.newAppleStoreApp {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-diwali-digital-gifting-202610?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=OFNkSGoxY3NpM0N3bnkyV2ptalgvY1ZWOVBpTlVtVTlabEdQcysyZ1lVcHJPeWh3M05XemdXYnFpSnVFZVg0SUg5ejdWTERjRzFudm5KM1dmcUF1VmpNZGEwYVUyTzcvZlg1UkxwTzJQS1dTelE0MC9IbWpTQ1dsVTdlODVNdkI");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.newtodayatApple1,
+.newAppleStoreAp1 {
+    width: 400px;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+}
+
+.newtodayatApple1 h1,
+.newAppleStoreAp1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 64px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+/* Joys Start Here */
+
+/* Tune In To Joy */
+.AppleMusicFree {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    /* Size pichakne se rokne ke liye */
+    border-radius: 20px;
+    /* background-size: 200%; */
+    margin-left: 11%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-diwali-apple-music-202610?wid=800&hei=1000&fmt=webp&qlt=90&.v=VUVLOTdCMGtYaEV1N3JjamdXV1NMRFYwVEV6a1RVRHNWeGxURWZJMktTd2V6TldRZUlrWUdNRXNrQVJkVGdZV2g1MCt4d0ZhbjJwNTZXbDFSKzZRbXJkNjVaWmJodU5OTFBjM0tsaktSSHc2VGM5K3hUaTlTT2lHYW11Z3ROMGI&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.AppleMusicFree1 {
+    width: 400px;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+    justify-content: center;
+}
+
+.AppleMusicFree1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 64px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.AppleMusicFree1 p {
+    color: #d80083;
+    width: 345px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.AppleMusicFree2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.AppleMusicFree2 {
+    width: 345px;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+.OnlyAtAppleAirpods,
+.OnlyHomePadMini,
+.OnlyAirPodsMax,
+.OnlyAtAppleAirpodsPro,
+.OnlyBeats360Over,
+.OnlyHomePods,
+.OnlyPowerbeatsPro,
+.OnlyBeatsPill {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.AppleMusicFree:hover,
+.OnlyAtAppleAirpods:hover,
+.OnlyHomePadMini:hover,
+.OnlyAirPodsMax:hover,
+.OnlyAtAppleAirpodsPro:hover,
+.OnlyBeats360Over:hover,
+.OnlyHomePods:hover,
+.OnlyPowerbeatsPro:hover,
+.OnlyBeatsPill:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.OnlyAtAppleAirpodsImage,
+.OnlyHomePadMiniImage,
+.OnlyAirPodsMaxImage,
+.OnlyAtAppleAirpodsProImage,
+.OnlyBeats360OverImage,
+.OnlyHomePodsImage,
+.OnlyPowerbeatsProImage,
+.OnlyBeatsPillImage {
+    width: 347px;
+    height: 273px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.OnlyAtAppleAirpods1,
+.OnlyHomePadMini1,
+.OnlyAirPodsMax1,
+.OnlyAtAppleAirpodsPro1,
+.OnlyBeats360Over1,
+.OnlyHomePods1,
+.OnlyPowerbeatsPro1,
+.OnlyBeatsPill1 {
+    width: 347px;
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    align-items: start;
+    justify-content: flex-end;
+}
+
+.OnlyAtAppleAirpods1 h1,
+.OnlyHomePadMini1 h1,
+.OnlyAirPodsMax1 h1,
+.OnlyAtAppleAirpodsPro1 h1,
+.OnlyBeats360Over1 h1,
+.OnlyHomePods1 h1,
+.OnlyPowerbeatsPro1 h1,
+.OnlyBeatsPill1 h1 {
+    width: 347px;
+    font-size: 17px;
+    height: 42px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.OnlyAtAppleAirpods1 p,
+.OnlyHomePadMini1 p,
+.OnlyAirPodsMax1 p,
+.OnlyAtAppleAirpodsPro1 p,
+.OnlyBeats360Over1 p,
+.OnlyHomePods1 p,
+.OnlyPowerbeatsPro1 p,
+.OnlyBeatsPill1 p {
+    color: #b64400;
+    width: 347px;
+    height: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.OnlyAtAppleAirpods2,
+.OnlyHomePadMini2,
+.OnlyAirPodsMax2,
+.OnlyAtAppleAirpodsPro2,
+.OnlyHomePods2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.OnlyAtAppleAirpods2,
+.OnlyHomePadMini2,
+.OnlyAirPodsMax2,
+.OnlyAtAppleAirpodsPro2,
+.OnlyBeats360Over2,
+.OnlyHomePods2,
+.OnlyPowerbeatsPro2,
+.OnlyBeatsPill2 {
+    width: 347px;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+.OnlyHomePadColor,
+.OnlyAirPodsMaxColor,
+.OnlyBeats360OverColor,
+.OnlyHomePodsColor,
+.OnlyPowerbeatsProColor,
+.OnlyBeatsPillColor,
+.OnlyiPhoneDuoCaseColor,
+.iPhone18SiliconeCaseColor,
+.iPhoneFineWovenWalletColor,
+.BeatsiPhone17CaseColor {
+    width: 347px;
+    height: 58px;
+    /* background-color: #6E6E73; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.whiteHomePad,
+.PinkHomePad,
+.BlueHomePad,
+.GreenHomePad,
+.MidNightHomePad,
+.whiteAirPods,
+.PinkAirPods,
+.BlueAirPods,
+.GreenAirPods,
+.MidNightAirPods,
+.blackBeats360Over,
+.cloudBeats360Over,
+.pinkBeats360Over,
+.skyBeats360Over,
+.whiteHomePods,
+.midnightHomePods,
+.OrangePowerbeatsPro,
+.BlackPowerbeatsPro,
+.SandPowerbeatsPro,
+.PurplePowerbeatsPro,
+.MattBlackBeatsPill,
+.StatementRedBeatsPill,
+.ChampagneGoldBeatsPill,
+.iPhoneDuoCasenavyblue,
+.iPhoneDuoCasesand,
+.iPhone18SiliconeCaseBurgundy,
+.iPhone18SiliconeCaseOlive,
+.iPhone18SiliconeCaseCrispBlue,
+.iPhone18SiliconeCaseNavyBlue,
+.iPhone18SiliconeCaseMagenta,
+.iPhone18SiliconeCaseBlack,
+.iPhoneFineWovenWalletBurgundy,
+.iPhoneFineWovenWalletDarkOlive,
+.iPhoneFineWovenWalletMagenta,
+.iPhoneFineWovenWalletNavya,
+.iPhoneFineWovenWalletBlack,
+.iPhoneFineWovenWalletWildflowerBlue,
+.BeatsiPhone17CaseLimeStone,
+.BeatsiPhone17CasePebblePink,
+.BeatsiPhone17CaseBedrockBlue,
+.BeatsiPhone17CaseGraniteGray {
+    width: 12px;
+    height: 12px;
+    /* border: solid 1px black; */
+    border-radius: 50px;
+    box-shadow: 2px 4px 12px #00000014;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.whiteHomePad:hover,
+.PinkHomePad:hover,
+.BlueHomePad:hover,
+.GreenHomePad:hover,
+.MidNightHomePad:hover,
+.whiteAirPods:hover,
+.PinkAirPods:hover,
+.BlueAirPods:hover,
+.GreenAirPods:hover,
+.MidNightAirPods:hover,
+.blackBeats360Over:hover,
+.cloudBeats360Over:hover,
+.pinkBeats360Over:hover,
+.skyBeats360Over:hover,
+.whiteHomePods:hover,
+.midnightHomePods:hover,
+.OrangePowerbeatsPro:hover,
+.BlackPowerbeatsPro:hover,
+.SandPowerbeatsPro:hover,
+.PurplePowerbeatsPro:hover,
+.PurplePowerbeatsPro:hover,
+.MattBlackBeatsPill:hover,
+.StatementRedBeatsPill:hover,
+.ChampagneGoldBeatsPill:hover,
+.iPhoneDuoCasenavyblue:hover,
+.iPhoneDuoCasesand:hover:hover,
+.iPhone18SiliconeCaseBurgundy:hover,
+.iPhone18SiliconeCaseOlive:hover,
+.iPhone18SiliconeCaseCrispBlue:hover,
+.iPhone18SiliconeCaseNavyBlue:hover,
+.iPhone18SiliconeCaseMagenta:hover,
+.iPhone18SiliconeCaseBlack:hover,
+.iPhoneFineWovenWalletBurgundy:hover,
+.iPhoneFineWovenWalletDarkOlive:hover,
+.iPhoneFineWovenWalletMagenta:hover,
+.iPhoneFineWovenWalletNavya:hover,
+.iPhoneFineWovenWalletBlack:hover,
+.iPhoneFineWovenWalletWildflowerBlue:hover,
+.BeatsiPhone17CaseLimeStone:hover,
+.BeatsiPhone17CasePebblePink:hover,
+.BeatsiPhone17CaseBedrockBlue:hover,
+.BeatsiPhone17CaseGraniteGray:hover {
+    transform: scale(1.2);
+}
+
+/* Tune In To Joy */
+
+/* Perfectly paired gift */
+.PerfectlyPairedGifts {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    border-radius: 20px;
+    margin-left: 11%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-diwali-accessories-202610?wid=800&hei=1000&fmt=webp&qlt=90&.v=VUVLOTdCMGtYaEV1N3JjamdXV1NMS01zWFV3NENFWlBhRk13WWZ3cGpPY2V6TldRZUlrWUdNRXNrQVJkVGdZV2g1MCt4d0ZhbjJwNTZXbDFSKzZRbXJkNjVaWmJodU5OTFBjM0tsaktSSHpvbXN3VVJyUTFhR08zc1lvdVVkU2o&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.PerfectlyPairedGifts1 {
+    width: 400px;
+    height: 159px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    padding: 30px;
+    justify-content: center;
+}
+
+.PerfectlyPairedGifts1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 56px;
+    font-weight: 600;
+    /* line-height: 1.12; */
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.PerfectlyPairedGifts1 p {
+    color: #d80083;
+    width: 345px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.PerfectlyPairedGifts2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.PerfectlyPairedGifts2 {
+    width: 345px;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-end;
+
+}
+
+.OnlyiPhoneDuoCase,
+.iPhone18SiliconeCase,
+.AirTag4Pack,
+.iPhoneFineWovenWallet,
+.ApplePencil,
+.BeatsiPhone17Case,
+.AirTag {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.OnlyiPhoneDuoCase:hover,
+.PerfectlyPairedGifts:hover,
+.iPhone18SiliconeCase:hover,
+.AirTag4Pack:hover,
+.iPhoneFineWovenWallet:hover,
+.ApplePencil:hover,
+.BeatsiPhone17Case:hover,
+.AirTag:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.OnlyiPhoneDuoCaseImage,
+.iPhone18SiliconeCaseImage,
+.AirTag4PackImage,
+.iPhoneFineWovenWalletImage,
+.ApplePencilImage,
+.BeatsiPhone17CaseImage,
+.AirTagImage {
+    width: 347px;
+    height: 273px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.OnlyiPhoneDuoCase1,
+.iPhone18SiliconeCase1,
+.AirTag4Pack1,
+.iPhoneFineWovenWallet1,
+.ApplePencil1,
+.BeatsiPhone17Case1,
+.AirTag1 {
+    width: 347px;
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    align-items: start;
+    justify-content: flex-end;
+}
+
+.OnlyiPhoneDuoCase1 h1,
+.iPhone18SiliconeCase1 h1,
+.AirTag4Pack1 h1,
+.iPhoneFineWovenWallet1 h1,
+.ApplePencil1 h1,
+.BeatsiPhone17Case1 h1,
+.AirTag1 h1 {
+    width: 347px;
+    font-size: 17px;
+    height: 42px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.OnlyiPhoneDuoCase1 p,
+.iPhone18SiliconeCase1 p,
+.AirTag4Pack1 p,
+.iPhoneFineWovenWallet1 p,
+.ApplePencil1 p,
+.BeatsiPhone17Case1 p,
+.AirTag1 p {
+    color: #b64400;
+    width: 347px;
+    height: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.OnlyiPhoneDuoCases2,
+.iPhone18SiliconeCase2,
+.AirTag4Pack2,
+.iPhoneFineWovenWallet2,
+.ApplePencil2,
+.BeatsiPhone17Case2,
+.AirTag1 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.OnlyiPhoneDuoCase2,
+.iPhone18SiliconeCase2,
+.AirTag4Pack2,
+.iPhoneFineWovenWallet2,
+.ApplePencil2,
+.BeatsiPhone17Case2,
+.AirTag2 {
+    width: 347px;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* background-color: #b64400; */
+    justify-content: flex-end;
+    /* padding-top: 2px; */
+}
+
+/* Perfectly paired gift */
+
+/* The Apple experience */
+.EasySetupSimplecontrols {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    margin-left: 11%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-home-ecosystem-202610_GEO_IN?wid=960&hei=1000&fmt=webp&qlt=80&.v=UWdrNzNrY0ZiOGhRNlVuUlF4U3JoL2NtZFlXYzV2akMyMWhXSFZ4eEdsRWtsTFdZK1dOUmdYeFZjR1ZqTzZhRVM3UUxhTDY4VmxnT1pqOEpldm1McjhnL2JjWnFnM0hORGlNQXFQQ0VhbEdSRXhocHhXZDdQeGVHcjZQTTBSOFU&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.EasySetupSimplecontrols1 {
+    width: 400px;
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    padding: 30px;
+    justify-content: center;
+}
+
+.EasySetupSimplecontrols1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 64px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.EasySetupSimplecontrols1 p {
+    color: #d80083;
+    width: 345px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.EasySetupSimplecontrols2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+    /* margin-top: 5px; */
+}
+
+.EasySetupSimplecontrols2 {
+    width: 345px;
+    height: 64px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -.016em;
+    line-height: 1.2857742857;
+    /* line-height: 1.1; */
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-end;
+
+}
+
+.EasySetupSimplecontrols:hover,
+.AppleIntelligenceandSiri:hover,
+.AppleSeeHowOneAppCan:hover,
+.AppleCare:hover,
+.PowerfulAlone:hover,
+.AppleICLOUD:hover,
+.APPLESTOREAPP:hover, .SaveOnANewMac:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 4px 12px #00000032;
+}
+
+.AppleIntelligenceandSiri {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-apple-intelligence-202609?wid=960&hei=1000&fmt=jpeg&qlt=90&.v=SFNxMjRYSTFLdjBJZG1UYjBKRUNDalZCM0g0MTRQL0NONjZoQUpUNEpyYVdEMXA0MWpoUGsyVlhVK0RESnBoeHAwckMxbExydC8yeDhtUjlFVHdKVnFPZGdrdkJYeDZmRHNaQ2JLUk0vWjZlZ1o3YzRHbjRxR1pKd2NYWGxuMTA");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.AppleIntelligenceandSiri1 {
+    width: 450px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.AppleIntelligenceandSiri1 h1 {
+    width: 420px;
+    font-size: 26px;
+    height: 88px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+
+.AppleSeeHowOneAppCan {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-homekit-202610_GEO_IN?wid=960&hei=1000&fmt=webp&qlt=80&.v=UWdrNzNrY0ZiOGhRNlVuUlF4U3JoMnpDYmtLMTlxZ3ZwMUhYOXYvemtTTk5vejA3aW9Ea2JXTXN5ZGl5bUxlem0wR2ViemVKRFo3OUVnYjFaQ2I0dkRQTnNIbHlQbTRKdTRaMXFvUDZyWnlBWjVoRHladmJpdHlkMUcvc0xvSU8&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.AppleSeeHowOneAppCan1 {
+    width: 400px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.AppleSeeHowOneAppCan1 h1 {
+    width: 345px;
+    font-size: 26px;
+    height: 64px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.AppleSeeHowOneAppCan1 p {
+    color: #000000;
+    width: 345px;
+    height: 24px;
+    font-size: 12px;
+    /* font-weight: 600; */
+    padding-bottom: 10px;
+}
+
+.PowerfulAlone {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-continuity-202609_GEO_IN?wid=960&hei=1000&fmt=webp&qlt=90&.v=MkxpRXJEbEM4SjVucjFvcTdEU1BlNktGcElSZCtpUGVDcVhib0c0eEpta2w0SlpyZGY2R3lHL05yeVBDWGw1WXBxK0ZBNmxGbmUyUFZlUkRMaDBrbFNNMFp4YWR1N3E2b1dlVHpTc3F2TXcyL0VNVFNBMHVQMlVWb0JuL0xNRFg&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.PowerfulAlone1 {
+    width: 484px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.PowerfulAlone1 h1 {
+    width: 428px;
+    font-size: 26px;
+    height: 64px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.PowerfulAlone1 p {
+    color: #000000;
+    width: 428px;
+    height: 24px;
+    font-size: 12px;
+    padding-bottom: 10px;
+}
+
+
+.AppleICLOUD {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-app-bundle-202609?wid=960&hei=1000&fmt=webp&qlt=90&.v=SFNxMjRYSTFLdjBJZG1UYjBKRUNDaU9IMWMwRXFDeUFyak1WMkIvcHZlQWsrNUZoNXdjRTN6Qk9kZzJzT0IxWnlPWjFvdU5EZVdwUnRCZ2RHSDBFS2pjVXFNNnJsTEpWREJVbkdKWVJaNFNWZWZKZEpnTUg2bTJtOU9qU1hvcWw&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.AppleICLOUD1 {
+    width: 400px;
+    height: 177px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.AppleICLOUD1 h1 {
+    width: 343px;
+    font-size: 26px;
+    height: 96px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.AppleICLOUD1 p {
+    color: #000000;
+    width: 343px;
+    height: 24px;
+    font-size: 12px;
+    padding-bottom: 10px;
+}
+
+
+.AppleCare {
+    width: 484px;
+    height: 500px;
+    flex: 0 0 484px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-50-applecare-202609?wid=960&hei=1000&fmt=webp&qlt=90&.v=SFNxMjRYSTFLdjBJZG1UYjBKRUNDZ0Z6cmtkamptY3RnWDhHQklKRlVnNEloZHRRYWt5UUpyTGVwNEhDZEV3VUZXZzlzM2cwVmJseGdsS3RYT09za2o4QTQyNkIyYjhUaHpLQkJ6cFFkQWQrYWpGdS9XeFgvbS9ITnNYOEhYaG4&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.AppleCare1 {
+    width: 400px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.AppleCare1 h1 {
+    width: 343px;
+    font-size: 26px;
+    height: 96px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.AppleCare2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+
+}
+
+.AppleCare2 {
+    width: 343px;
+    height: 46px;
+    padding-top: 10px;
+    letter-spacing: -.016em;
+    line-height: 1.2857742857;
+
+
+}
+
+.APPLESTOREAPP {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    border-radius: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-holiday-gifting-202512?wid=800&hei=1000&fmt=webp&qlt=90&.v=VXNuZmVZU0R3VzJZalF2dFJTeUN3N0FnNjZ5b3VuRHdiZ0w2a3JLMHRPMytjMHlOSllWaUF4RHRmU1JETWwvWmdpcjhyQnJrZTk3NDVpVGh0RDBPL1VWTVl4TFgxaE9JelpmaFZ6dER0M1YwcHFlRXFna0svUDg3QVQrNFRqN3c&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+    overflow: hidden;
+}
+
+.APPLESTOREAPP1 {
+    width: 400px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    justify-content: space-evenly;
+}
+
+.APPLESTOREAPP1 h1 {
+    width: 350px;
+    font-size: 26px;
+    height: 32px;
+    font-weight: 600;
+    line-height: 1.12;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.APPLESTOREAPP1 p {
+    color: #000000;
+    width: 350px;
+    height: 24px;
+    font-size: 12px;
+    padding-bottom: 10px;
+}
+
+.APPLESTOREAPP2 {
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 400;
+
+}
+
+.APPLESTOREAPP2 {
+    width: 350px;
+    height: 46px;
+    /* font-size: 14px;
+    font-weight: 400; */
+    padding-top: 10px;
+    letter-spacing: -.016em;
+    line-height: 1.2857742857;
+
+    /* display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-end; */
+
+}
+
+/* The Apple experience */
+
+/* Saving And Offers */
+.SaveOnANewMac {
+    width: 400px;
+    height: 500px;
+    flex: 0 0 400px;
+    border-radius: 20px;
+    margin-left: 11%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-40-education-202609?wid=800&hei=1000&fmt=webp&qlt=90&.v=TysyM3c4L0xvQ1dZWVNWTXZ0ekxPT3FZdktzMlZ6T240YVluQWFKYXhUcjkvamYzRzRvcFlnajNacmhEOC9BeEZXZzlzM2cwVmJseGdsS3RYT09za3ZERG1mS2EyUTN1Q09mUmN2RHljNUIrYWpGdS9XeFgvbS9ITnNYOEhYaG4&traceId=1");
+    box-shadow: 2px 4px 12px #00000014;
+    transition: all .3s cubic-bezier(0, 0, .5, 1);
+}
+
+.SaveOnANewMac1 {
+    width: 400px;
+    height: 177px;
+    display: flex;
+    flex-direction: column;
+    /* padding-left: 30px; */
+    padding: 30px;
+    justify-content: center;
+}
+
+.SaveOnANewMac1 h1 {
+    width: 343px;
+    font-size: 26px;
+    height: 97px;
+    font-weight: 600;
+    line-height: 1.1428571429;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.SaveOnANewMac1 p {
+    color: #000000;
+    width: 343px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Saving And Offers */
+
+/* Quick Links */
+.QuickLinks {
+    width: 100vw;
+    height: 47px;
+    /* background-color: #333336; */
+}
+
+.QuickLinks1 {
+    width: 980px;
+    height: 47px;
+    /* background-color: #b64400; */
+    margin-left: 11%;
+    padding: 0px 0px 15px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: .007em;
+    line-height: 1.1428571429;
+}
+
+/* Quick Links */
+
+/* Find a Store */
+.FindAStore {
+    width: 100vw;
+    height: 74px;
+    /* background-color: #b64400; */
+}
+
+.FindAStore1 {
+    width: 980px;
+    height: 74px;
+    margin-left: 11%;
+    padding: 0px 0px 27px;
+    display: flex;
+    align-items: start;
+    padding-top: 5px;
+    gap: 15px;
+}
+
+.FindAStore2,
+.orderStatus,
+.Shoppinghelp,
+.YourSaves {
+    width: 108px;
+    height: 37px;
+    border: 1.5px solid black;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.FindAStore2:hover,
+.orderStatus:hover,
+.Shoppinghelp:hover,
+.YourSaves:hover{
+    color: white;
+    background-color: #1d1d1f;
+    border: none;
+}
+
+/* Find a Store */
+
+/* footer */
+
+.ul {
+    width: 980px;
+    height: 390px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    font-size: 0.75rem;
+
+}
+
+.ul li {
+    margin-top: 10px;
+    color: #6e6e73;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    line-height: 1.3333733333;
+}
+
+li:hover {
+    text-decoration: underline;
+}
+
+footer {
+    width: 100vw;
+    height: 1384px;
+    /* background-color: #06b600; */
+    transition: filter 0.3s ease-in-out;
+    will-change: filter;
+    animation-name: foot;
+    animation-duration: 0.5s;
+    animation-delay: 1s;
+    animation-fill-mode: forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes foot {
+    0% {
+        transform: translateY(0px);
+    }
+
+    100% {
+        transform: translateY(59px);
+    }
+}
+
+
+
+.footDes {
+    width: 980px;
+    height: 855px;
+    /* background-color: #6E6E73; */
+    padding: 17px 0px 11px;
+}
+.footDes p{
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    line-height: 1.3333733333;
+    color: #6e6e73;
+}
+
+.appleStoreShop{
+    width: 980px;
+    height: 56px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    gap: 5px;
+}  
+
+.appleIcon{
+    color: #333336;
+}
+.appleIcon:hover{
+    color: #1d1d1f;
+}
+
+.appleStoreShop1{
+    width: 127px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 5px;
+    font-size: 12px;
+}
+
+/* footer */
