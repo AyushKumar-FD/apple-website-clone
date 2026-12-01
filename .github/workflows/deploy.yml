@@ -30,6 +30,9 @@ jobs:
         with:
           lfs: true
 
+      - name: Download Git LFS files
+        run: git lfs pull
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
